@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Thief — steal the vowels back</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- TITLE + HOW TO PLAY -->
+  <section id="screen-title" class="screen">
+    <div class="title-wrap">
+      <svg class="thief" viewBox="0 0 248 250" role="img" aria-label="The Vowel Thief with his sack of stolen vowels">
+        <g transform="translate(42 4)">
+          <path d="M150 110 q13 -13 27 -2 q27 9 24 44 q-2 41 -29 45 l-31 0 q-21 -7 -18 -46 q2 -33 27 -41" fill="#c9962e" stroke="#8a6414" stroke-width="3"/>
+          <circle cx="163" cy="103" r="8" fill="#8a6414"/>
+          <text x="140" y="152" class="sack-letter" transform="rotate(-14 140 152)">E</text>
+          <text x="168" y="168" class="sack-letter" transform="rotate(10 168 168)">A</text>
+          <text x="152" y="190" class="sack-letter" transform="rotate(-6 152 190)">U</text>
+        </g>
+        <path d="M110 58 C58 58 44 122 49 238 L171 238 C176 122 162 58 110 58 Z" fill="#2b2f4a" stroke="#ffd94d" stroke-width="3"/>
+        <circle cx="110" cy="52" r="34" fill="#f2c894"/>
+        <path d="M70 62 C64 14 156 14 150 62 L136 62 C139 32 81 32 84 62 Z" fill="#2b2f4a"/>
+        <rect x="77" y="43" width="66" height="17" rx="8.5" fill="#14162a"/>
+        <circle cx="96" cy="51.5" r="4" fill="#ffd94d"/>
+        <circle cx="124" cy="51.5" r="4" fill="#ffd94d"/>
+        <path d="M98 75 q12 9 24 0" fill="none" stroke="#8a5a2a" stroke-width="3" stroke-linecap="round"/>
+        <rect x="24" y="128" width="34" height="34" rx="7" fill="#ffd94d" stroke="#b8860b" stroke-width="3"/>
+        <text x="41" y="154" class="tile-letter">A</text>
+        <ellipse cx="82" cy="242" rx="17" ry="7" fill="#14162a"/>
+        <ellipse cx="140" cy="242" rx="17" ry="7" fill="#14162a"/>
+      </svg>
+      <div class="title-text">
+        <h1>VOWEL<br>THIEF</h1>
+        <p class="premise">The Vowel Thief stole <b>every vowel</b> in the vault!
+        Words arrive as bare consonant skeletons — type the missing vowels
+        <b>IN ORDER</b> before the clock runs out.</p>
+      </div>
+    </div>
+
+    <div class="howto panel">
+      <h2>HOW TO PLAY</h2>
+      <ul>
+        <li><b>10 words</b> a run, growing from 4 to 9 letters. The tag is your hint: ANIMAL, FOOD, CITY…</li>
+        <li>Press <span class="key">A</span><span class="key">E</span><span class="key">I</span><span class="key">O</span><span class="key">U</span> or tap the gold buttons — vowels go back <b>in order</b>, one slot at a time.</li>
+        <li>Right vowel: <b>+10 × COMBO</b> and a speed bonus. Wrong vowel: <b>lose a heart</b> — you have only 3.</li>
+        <li>Solve words back-to-back to raise your <b>COMBO ×2 ×3 ×4 ×5</b>. The clock shrinks every word!</li>
+      </ul>
+      <div class="sample">
+        <div class="sample-tiles" aria-hidden="true">
+          <span class="tile mini">B</span><span class="tile mini blank"></span><span class="tile mini">N</span><span class="tile mini blank"></span><span class="tile mini">N</span><span class="tile mini blank"></span>
+        </div>
+        <p class="sample-caption">A stolen word: <b>BANANA</b>, category <b>FOOD</b> — its A-A-A is in the thief's sack.</p>
+      </div>
+    </div>
+
+    <button id="btn-start" class="big-btn" type="button">START THE HUNT</button>
+    <p class="foot">Press ENTER to start · P pauses · M mutes · A fresh twist: here the letters themselves are the loot.</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">WORD</span><span id="hud-word" class="hud-value">1 / 10</span></div>
+      <div id="hud-combo" class="combo-badge">COMBO ×1</div>
+      <div class="hud-box"><span class="hud-label">HEARTS</span><span id="hud-hearts" class="hearts"></span></div>
+      <div class="hud-btns">
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause (P)">| |</button>
+        <button id="btn-mute" class="icon-btn" type="button" title="Mute (M)">♪</button>
+      </div>
+    </header>
+
+    <div id="category" class="category">CATEGORY: ANIMAL</div>
+    <div id="tiles" class="tiles"></div>
+    <div class="timer-wrap"><div id="timer-bar"></div></div>
+    <div class="feedback-row">
+      <span id="feedback" class="feedback">Type the first missing vowel!</span>
+      <span id="popup" class="popup hidden">+120</span>
+    </div>
+    <div id="vowel-row" class="vowel-row">
+      <button class="vowel-btn" type="button" data-v="A">A</button>
+      <button class="vowel-btn" type="button" data-v="E">E</button>
+      <button class="vowel-btn" type="button" data-v="I">I</button>
+      <button class="vowel-btn" type="button" data-v="O">O</button>
+      <button class="vowel-btn" type="button" data-v="U">U</button>
+    </div>
+    <p class="hint">Only the <b>next</b> missing vowel counts — fill the gold slots left to right.</p>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel pause-panel">
+        <h2>PAUSED</h2>
+        <p>The thief waits. He is good at waiting.</p>
+        <button id="btn-resume" class="big-btn" type="button">RESUME</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-over" class="screen hidden">
+    <h1 id="over-title" class="over-title">VAULT RESTORED!</h1>
+    <p id="over-line" class="over-line">Every word got its voice back.</p>
+    <div class="stats">
+      <div class="stat panel"><span class="stat-label">FINAL SCORE</span><span id="stat-score" class="stat-value">0</span></div>
+      <div class="stat panel"><span class="stat-label">WORDS STOLEN BACK</span><span id="stat-solved" class="stat-value">0 / 10</span></div>
+      <div class="stat panel"><span class="stat-label">BEST COMBO</span><span id="stat-combo" class="stat-value">×1</span></div>
+      <div class="stat panel"><span class="stat-label">ACCURACY</span><span id="stat-acc" class="stat-value">100%</span></div>
+    </div>
+    <button id="btn-again" class="big-btn" type="button">PLAY AGAIN</button>
+    <p class="foot">Press ENTER to play again · The thief is already casing the next vault.</p>
+  </section>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
